@@ -4,9 +4,23 @@
   counter-reset: h1;
 }
 
+/* Heading spacing - Reading View */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--custom-heading-space-before);
+  margin-bottom: var(--custom-heading-space-after);
+}
+
+/* Editor lines use padding to keep CodeMirror's layout accurate. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header {
+  padding-top: var(--custom-heading-space-before) !important;
+  padding-bottom: var(--custom-heading-space-after) !important;
+}
+
 /* H1 */
 .markdown-rendered h1,
 .HyperMD-header-1 {
+  --custom-heading-space-before: 0.75em;
+  --custom-heading-space-after: 0.4em;
   counter-reset: h2;
   color: #bf616a !important;
 }
@@ -22,6 +36,8 @@
 /* H2 */
 .markdown-rendered h2,
 .HyperMD-header-2 {
+  --custom-heading-space-before: 0.5em;
+  --custom-heading-space-after: 0.3em;
   counter-reset: h3;
   color: #d08770 !important;
 }
@@ -37,6 +53,8 @@
 /* H3 */
 .markdown-rendered h3,
 .HyperMD-header-3 {
+  --custom-heading-space-before: 0.4em;
+  --custom-heading-space-after: 0.25em;
   counter-reset: h4;
   color: #ebcb8b !important;
 }
@@ -52,6 +70,8 @@
 /* H4 */
 .markdown-rendered h4,
 .HyperMD-header-4 {
+  --custom-heading-space-before: 0.3em;
+  --custom-heading-space-after: 0.2em;
   counter-reset: h5;
   color: #a3be8c !important;
 }
@@ -67,6 +87,8 @@
 /* H5 */
 .markdown-rendered h5,
 .HyperMD-header-5 {
+  --custom-heading-space-before: 0.2em;
+  --custom-heading-space-after: 0.15em;
   counter-reset: h6;
   color: #88c0d0 !important;
 }
@@ -83,6 +105,8 @@
 /* H6 */
 .markdown-rendered h6,
 .HyperMD-header-6 {
+  --custom-heading-space-before: 0.1em;
+  --custom-heading-space-after: 0.1em;
   color: #b48ead !important;
 }
 
@@ -123,6 +147,40 @@ body {
 /* Quote marker > */
 .markdown-source-view.mod-cm6 .cm-formatting-quote {
   color: #888888 !important;
+}
+
+/* List spacing - Reading View, excluding nested lists */
+.markdown-rendered :is(ul, ol):not(li ul, li ol) {
+  margin-top: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+/* Editor gaps belong only before the first and after the last list line. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line:not(.HyperMD-list-line + .HyperMD-list-line) {
+  border-top: 0.75em solid transparent !important;
+  background-clip: padding-box !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line:not(:has(+ .HyperMD-list-line)) {
+  border-bottom: 0.75em solid transparent !important;
+  background-clip: padding-box !important;
+}
+
+/* Code block spacing - Reading View */
+.markdown-rendered pre {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+/* Transparent borders create outside gaps without CodeMirror line margins. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  border-top: 1.5em solid transparent !important;
+  background-clip: padding-box !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  border-bottom: 1.5em solid transparent !important;
+  background-clip: padding-box !important;
 }
 
 /* Inline code */
