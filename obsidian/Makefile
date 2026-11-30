@@ -18,10 +18,12 @@ VAULT_DIR = $(DIST_DIR)/..
 help:
 	@echo ""
 	@echo "  TARGETS"
+	@echo "    check     ... Check for differences between installed files and repository files."
 	@echo "    distclean ... Remove managed config files and templates."
 	@echo "    install   ... Install config to DIST_DIR and templates to its parent vault."
 	@echo ""
 	@echo "  EXAMPLES"
+	@echo "    make check DIST_DIR=/path/to/.obsidian"
 	@echo "    make install DIST_DIR=/path/to/.obsidian"
 	@echo "    make distclean DIST_DIR=/path/to/.obsidian"
 	@echo ""
@@ -31,6 +33,26 @@ check-dist-dir:
 	@if [ -z "$(DIST_DIR)" ]; then \
 		echo "Error: DIST_DIR is not set"; \
 		exit 1; \
+	fi
+
+.PHONY: check
+check: check-dist-dir
+	@differences=0; \
+	for file in $(FILES) $(TEMPLATE_FILES); do \
+		case $$file in \
+			templates/*) installed="$(VAULT_DIR)/$$file" ;; \
+			*) installed="$(DIST_DIR)/$$file" ;; \
+		esac; \
+		diff -u "$$file" "$$installed"; \
+		status=$$?; \
+		case $$status in \
+			0) ;; \
+			1) differences=1 ;; \
+			*) exit $$status ;; \
+		esac; \
+	done; \
+	if [ "$$differences" -eq 0 ]; then \
+		echo "No differences found."; \
 	fi
 
 .PHONY: install

@@ -2,10 +2,38 @@
 help:
 	@echo ""
 	@echo "  TARGETS"
-	@echo "    build   ... Build files."
-	@echo "    clean   ... Clean files."
-	@echo "    install ... Install files."
+	@echo "    build     ... Build files."
+	@echo "    check     ... Check for differences between installed files and repository files."
+	@echo "    clean     ... Clean files."
+	@echo "    distclean ... Remove all files installed by the install target."
+	@echo "    install   ... Install files."
 	@echo ""
+
+.PHONY: check
+check:
+	@differences=0; \
+	for file in zsh-syntax-highlighting zsh-autosuggestions git-prompt.sh zshrc; do \
+		case $$file in \
+			git-prompt.sh) installed="$(HOME)/.zsh/git/$$file" ;; \
+			zshrc) installed="$(HOME)/.zshrc" ;; \
+			*) installed="$(HOME)/.zsh/$$file" ;; \
+		esac; \
+		diff -ru "$$file" "$$installed"; \
+		status=$$?; \
+		case $$status in \
+			0) ;; \
+			1) differences=1 ;; \
+			*) exit $$status ;; \
+		esac; \
+	done; \
+	if [ "$$differences" -eq 0 ]; then \
+		echo "No differences found."; \
+	fi
+
+.PHONY: distclean
+distclean:
+	@rm -rf ~/.zsh/zsh-syntax-highlighting ~/.zsh/zsh-autosuggestions
+	@rm ~/.zsh/git/git-prompt.sh ~/.zshrc
 
 zsh-syntax-highlighting:
 	git clone --branch 0.8.0 https://github.com/zsh-users/zsh-syntax-highlighting.git
