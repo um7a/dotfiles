@@ -1,3 +1,10 @@
+FILES := \
+	hyprlock.conf \
+	hyprlock-users.py \
+	other-user.png
+
+DIST_DIR ?= $(HOME)/.config/hypr
+
 .PHONY: help
 help:
 	@echo ""
@@ -9,18 +16,23 @@ help:
 
 .PHONY: check
 check:
-	@diff -u hyprlock.conf ~/.config/hypr/hyprlock.conf; \
-	status=$$?; \
-	case $$status in \
-		0) echo "No differences found." ;; \
-		1) exit 0 ;; \
-		*) exit $$status ;; \
-	esac
+	@for file in $(FILES); do \
+		diff -u "$$file" "$(DIST_DIR)/$$file"; \
+		status=$$?; \
+		case $$status in \
+			0) echo "$$file: no differences found." ;; \
+			1) ;; \
+			*) exit $$status ;; \
+		esac; \
+	done
 
 .PHONY: distclean
 distclean:
-	@rm ~/.config/hypr/hyprlock.conf
+	@set -e; for file in $(FILES); do \
+		rm "$(DIST_DIR)/$$file"; \
+	done
 
 .PHONY: install
-install: hyprlock.conf
-	@cp hyprlock.conf ~/.config/hypr/hyprlock.conf
+install: $(FILES)
+	@install -d "$(DIST_DIR)"
+	@install -m 644 $(FILES) "$(DIST_DIR)/"
