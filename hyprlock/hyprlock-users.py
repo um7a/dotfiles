@@ -2,6 +2,7 @@
 """Launch Hyprlock with buttons for local user sessions and the GDM greeter."""
 
 import argparse
+import base64
 import html
 import json
 import os
@@ -212,9 +213,13 @@ def main():
 
     base = Path(__file__).resolve().with_name("hyprlock.conf")
     with tempfile.TemporaryDirectory(prefix="hyprlock-users-") as directory:
-        blank_image = Path(directory) / "blank.svg"
-        blank_image.write_text(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"></svg>\n'
+        blank_image = Path(directory) / "blank.png"
+        # SVG placeholders require a rendering size Hyprlock does not supply.
+        blank_image.write_bytes(
+            base64.b64decode(
+                "iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAAHElEQVR4"
+                "nO3BAQEAAACCIP+vbkhAAQAAAAAAfBoZKAABYJ0ZdgAAAABJRU5ErkJggg=="
+            )
         )
         widgets = button_config(running_users(), blank_image)
         config = Path(directory) / "hyprlock.conf"
